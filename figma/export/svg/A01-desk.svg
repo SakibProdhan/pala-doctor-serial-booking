@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="820" viewBox="0 0 1024 820"><title>A01 · Queue overview</title><rect width="100%" height="100%" fill="#f5f9f9"/><rect x="0" y="0" width="1024" height="76" rx="0" fill="#ffffff" stroke="none" opacity="1"/>
+<g transform="translate(36,20) scale(0.8181818181818182,0.8181818181818182)"><g ><rect width="44" height="44" rx="14" fill="#006958"/><path fill="#fff" d="M17 10h10v7h7v10h-7v7H17v-7h-7V17h7Z"/><circle cx="34" cy="10" r="5" fill="#ffbd68" stroke="#006958" stroke-width="2"/></g></g>
+<text x="82" y="47" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="25" font-weight="700" fill="#006958" text-anchor="start">পালা</text>
+
+<text x="514" y="45" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="17" font-weight="700" fill="#4d656e" text-anchor="middle">শাপলা ক্লিনিক, কুষ্টিয়া</text>
+<g transform="translate(810,28) scale(0.8333333333333334,0.8333333333333334)"><g   fill="none" stroke="#006958" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4Z M15 5v2m0 4v2m0 4v2"/></g></g>
+<text x="840" y="43" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="17" font-weight="700" fill="#006958" text-anchor="start">রোগীর সিরিয়াল</text>
+
+<text x="36" y="133" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="29" font-weight="700" fill="#132f3a" text-anchor="start">সিরিয়াল ব্যবস্থাপনা</text>
+<rect x="760" y="98" width="228" height="52" rx="11" fill="#006958" stroke="none" opacity="1"/><text x="874" y="130" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">নতুন রোগী যোগ করুন</text>
+
+<rect x="36" y="176" width="300" height="52" rx="11" fill="#ffffff" stroke="#a1bfbb" opacity="1"/><text x="50" y="208" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="400" fill="#132f3a" text-anchor="start">ডা. নুসরাত জাহান</text>
+<text x="368" y="208" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="18" font-weight="700" fill="#4d656e" text-anchor="start">আজ, ১৮ ডিসেম্বর</text>
+<rect x="790" y="176" width="198" height="52" rx="11" fill="#ffffff" stroke="#a1bfbb" opacity="1"/><text x="889" y="208" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="middle">দেরি জানাবেন</text>
+
+<rect x="36" y="254" width="394" height="118" rx="16" fill="#006958" stroke="none" opacity="1"/>
+<text x="56" y="288" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="400" fill="#ffffff" text-anchor="start">এখন দেখছেন</text>
+<text x="56" y="334" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="start">৬    নাজমা বেগম</text>
+<rect x="284" y="286" width="128" height="52" rx="11" fill="#ffffff" stroke="#a1bfbb" opacity="1"/><text x="348" y="318" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="middle">দেখা শেষ</text>
+
+<rect x="446" y="254" width="170" height="118" rx="14" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<text x="464" y="291" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="400" fill="#4d656e" text-anchor="start">অপেক্ষায়</text>
+<text x="464" y="340" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="32" font-weight="700" fill="#132f3a" text-anchor="start">৫</text>
+<rect x="632" y="254" width="170" height="118" rx="14" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<text x="650" y="291" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="400" fill="#4d656e" text-anchor="start">উপস্থিত</text>
+<text x="650" y="340" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="32" font-weight="700" fill="#132f3a" text-anchor="start">১</text>
+<rect x="818" y="254" width="170" height="118" rx="14" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<text x="836" y="291" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="400" fill="#4d656e" text-anchor="start">সিরিয়াল বাকি</text>
+<text x="836" y="340" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="32" font-weight="700" fill="#132f3a" text-anchor="start">৫</text>
+<rect x="36" y="395" width="952" height="390" rx="14" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<text x="56" y="434" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="21" font-weight="700" fill="#132f3a" text-anchor="start">রোগীর তালিকা</text>
+<text x="964" y="431" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="end">আজকের তালিকা</text>
+
+<rect x="37" y="460" width="950" height="44" rx="0" fill="#f5f9f9" stroke="none" opacity="1"/>
+<text x="58" y="489" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="700" fill="#4d656e" text-anchor="start">সিরিয়াল</text>
+<text x="170" y="489" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="700" fill="#4d656e" text-anchor="start">রোগীর নাম</text>
+<text x="494" y="489" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="700" fill="#4d656e" text-anchor="start">অবস্থা</text>
+<text x="746" y="489" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="700" fill="#4d656e" text-anchor="start">করণীয়</text>
+<text x="64" y="535" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="18" font-weight="700" fill="#132f3a" text-anchor="start">৭</text>
+<text x="170" y="534" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="17" font-weight="700" fill="#132f3a" text-anchor="start">রফিকুল ইসলাম</text>
+<rect x="494" y="509" width="110" height="38" rx="11" fill="#def4eb" stroke="none" opacity="1"/><text x="549" y="533.5" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="700" fill="#006958" text-anchor="middle">উপস্থিত</text>
+<text x="746" y="533" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="start">ডাক মিস</text>
+<text x="894" y="533" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#ad332e" text-anchor="start">বাতিল</text>
+<rect x="56" y="559" width="908" height="1" rx="0" fill="#d9e5e5" stroke="none" opacity="1"/>
+<text x="64" y="590" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="18" font-weight="700" fill="#132f3a" text-anchor="start">৮</text>
+<text x="170" y="589" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="17" font-weight="700" fill="#132f3a" text-anchor="start">সালমা খাতুন</text>
+<rect x="494" y="564" width="110" height="38" rx="11" fill="#e6f0ff" stroke="none" opacity="1"/><text x="549" y="588.5" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="700" fill="#2a548f" text-anchor="middle">আসবেন</text>
+<text x="746" y="588" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="start">উপস্থিত</text>
+<text x="894" y="588" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#ad332e" text-anchor="start">বাতিল</text>
+<rect x="56" y="614" width="908" height="1" rx="0" fill="#d9e5e5" stroke="none" opacity="1"/>
+<text x="64" y="645" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="18" font-weight="700" fill="#132f3a" text-anchor="start">৯</text>
+<text x="170" y="644" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="17" font-weight="700" fill="#132f3a" text-anchor="start">জসিম উদ্দিন</text>
+<rect x="494" y="619" width="110" height="38" rx="11" fill="#fff0d7" stroke="none" opacity="1"/><text x="549" y="643.5" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="700" fill="#894000" text-anchor="middle">সাড়া বাকি</text>
+<text x="746" y="643" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="start">উপস্থিত</text>
+<text x="894" y="643" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#ad332e" text-anchor="start">বাতিল</text>
+<rect x="56" y="669" width="908" height="1" rx="0" fill="#d9e5e5" stroke="none" opacity="1"/>
+<text x="64" y="700" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="18" font-weight="700" fill="#132f3a" text-anchor="start">১০</text>
+<text x="170" y="699" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="17" font-weight="700" fill="#132f3a" text-anchor="start">রোকেয়া বেগম</text>
+<rect x="494" y="674" width="110" height="38" rx="11" fill="#e6f0ff" stroke="none" opacity="1"/><text x="549" y="698.5" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="700" fill="#2a548f" text-anchor="middle">আসবেন</text>
+<text x="746" y="698" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="start">উপস্থিত</text>
+<text x="894" y="698" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#ad332e" text-anchor="start">বাতিল</text>
+<rect x="56" y="724" width="908" height="1" rx="0" fill="#d9e5e5" stroke="none" opacity="1"/>
+<text x="64" y="755" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="18" font-weight="700" fill="#132f3a" text-anchor="start">১১</text>
+<text x="170" y="754" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="17" font-weight="700" fill="#132f3a" text-anchor="start">মায়া বেগম · পরিবার</text>
+<rect x="494" y="729" width="110" height="38" rx="11" fill="#e6f0ff" stroke="none" opacity="1"/><text x="549" y="753.5" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="700" fill="#2a548f" text-anchor="middle">আসবেন</text>
+<text x="746" y="753" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="start">উপস্থিত</text>
+<text x="894" y="753" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#ad332e" text-anchor="start">বাতিল</text>
+
+<rect x="56" y="779" width="908" height="1" rx="0" fill="#d9e5e5" stroke="none" opacity="1"/></svg>

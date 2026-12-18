@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="790" viewBox="0 0 1260 790"><title>01 · Foundations and reusable components</title><rect width="100%" height="100%" fill="#f5f9f9"/><text x="40" y="74" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="32" font-weight="700" fill="#132f3a" text-anchor="start">Design system</text>
+<text x="40" y="118" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="18" font-weight="400" fill="#4d656e" text-anchor="start">Noto Sans Bengali  /  Inter     •     Spacing  4   8   12   16   24   32</text>
+<rect x="40" y="164" width="180" height="70" rx="12" fill="#006958" stroke="none" opacity="1"/>
+<text x="40" y="263" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="17" font-weight="700" fill="#132f3a" text-anchor="start">Action</text>
+<text x="40" y="290" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="400" fill="#4d656e" text-anchor="start">#006958</text>
+<rect x="238" y="164" width="180" height="70" rx="12" fill="#132f3a" stroke="none" opacity="1"/>
+<text x="238" y="263" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="17" font-weight="700" fill="#132f3a" text-anchor="start">Ink</text>
+<text x="238" y="290" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="400" fill="#4d656e" text-anchor="start">#132f3a</text>
+<rect x="436" y="164" width="180" height="70" rx="12" fill="#4d656e" stroke="none" opacity="1"/>
+<text x="436" y="263" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="17" font-weight="700" fill="#132f3a" text-anchor="start">Muted</text>
+<text x="436" y="290" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="400" fill="#4d656e" text-anchor="start">#4d656e</text>
+<rect x="634" y="164" width="180" height="70" rx="12" fill="#def4eb" stroke="none" opacity="1"/>
+<text x="634" y="263" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="17" font-weight="700" fill="#132f3a" text-anchor="start">Mint</text>
+<text x="634" y="290" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="400" fill="#4d656e" text-anchor="start">#def4eb</text>
+<rect x="832" y="164" width="180" height="70" rx="12" fill="#894000" stroke="none" opacity="1"/>
+<text x="832" y="263" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="17" font-weight="700" fill="#132f3a" text-anchor="start">Warning</text>
+<text x="832" y="290" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="400" fill="#4d656e" text-anchor="start">#894000</text>
+<rect x="1030" y="164" width="180" height="70" rx="12" fill="#ad332e" stroke="none" opacity="1"/>
+<text x="1030" y="263" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="17" font-weight="700" fill="#132f3a" text-anchor="start">Danger</text>
+<text x="1030" y="290" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="400" fill="#4d656e" text-anchor="start">#ad332e</text>
+<text x="40" y="361" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="19" font-weight="700" fill="#132f3a" text-anchor="start">Typography</text>
+<text x="40" y="432" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="28" font-weight="700" fill="#132f3a" text-anchor="start">ডাক্তারের সিরিয়াল নিন</text>
+<text x="40" y="490" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="20" font-weight="700" fill="#132f3a" text-anchor="start">মায়া বেগম  ·  ২০</text>
+<text x="40" y="535" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="17" font-weight="400" fill="#4d656e" text-anchor="start">আগে আছেন ৪ জন  ·  ১৭</text>
+<text x="40" y="617" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="46" font-weight="700" fill="#006958" text-anchor="start">সিরিয়াল  ·  ৪৬</text>
+<text x="484" y="361" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="19" font-weight="700" fill="#132f3a" text-anchor="start">Controls  /  52 px</text>
+<text x="880" y="361" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="19" font-weight="700" fill="#132f3a" text-anchor="start">Status  /  label + colour</text>
+<rect x="484" y="393" width="318" height="52" rx="11" fill="#006958" stroke="none" opacity="1"/><text x="643" y="425" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">সিরিয়াল নিন</text>
+<rect x="484" y="456" width="318" height="52" rx="11" fill="#ffffff" stroke="#a1bfbb" opacity="1"/><text x="643" y="488" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="middle">অন্য দিন দেখুন</text>
+<rect x="484" y="519" width="318" height="52" rx="11" fill="#ad332e" stroke="none" opacity="1"/><text x="643" y="551" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">বাতিল করুন</text>
+<rect x="484" y="582" width="318" height="52" rx="11" fill="#ffffff" stroke="#a1bfbb" opacity="1"/><text x="498" y="614" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="400" fill="#132f3a" text-anchor="start">রোগীর নাম</text>
+<rect x="484" y="645" width="318" height="52" rx="11" fill="#fff0d7" stroke="none" opacity="1"/><text x="643" y="677" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#894000" text-anchor="middle">ডাক্তার ৩০ মিনিট দেরি করছেন</text>
+<rect x="484" y="708" width="318" height="52" rx="11" fill="#def4eb" stroke="none" opacity="1"/><text x="643" y="740" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="middle">আপনি আসবেন বলে জানিয়েছেন</text>
+<rect x="880" y="393" width="110" height="38" rx="11" fill="#fff0d7" stroke="none" opacity="1"/><text x="935" y="417.5" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="700" fill="#894000" text-anchor="middle">সাড়া বাকি</text>
+<rect x="880" y="456" width="110" height="38" rx="11" fill="#def4eb" stroke="none" opacity="1"/><text x="935" y="480.5" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="700" fill="#006958" text-anchor="middle">উপস্থিত</text>
+<rect x="880" y="519" width="110" height="38" rx="11" fill="#e6f0ff" stroke="none" opacity="1"/><text x="935" y="543.5" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="700" fill="#2a548f" text-anchor="middle">আসবেন</text>
+<rect x="880" y="582" width="110" height="38" rx="11" fill="#feeae7" stroke="none" opacity="1"/><text x="935" y="606.5" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="700" fill="#ad332e" text-anchor="middle">বাতিল</text>
+<rect x="40" y="694" width="260" height="52" rx="11" fill="#ffffff" stroke="#a1bfbb" opacity="1"/><text x="170" y="726" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="middle">User flows</text>
+</svg>
