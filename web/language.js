@@ -34,7 +34,7 @@ const patientCopy = {
   who: ['কার জন্য সিরিয়াল?','Who is this booking for?'],
   self: ['নিজের জন্য','Myself'],
   family: ['অন্যের জন্য','Someone else'],
-  tip: ['রোগীর নাম ও আপনার নিজের মোবাইল নম্বর দিন।','Enter the patient’s name and your own mobile number.'],
+  tip: ['রোগীর নাম লিখুন ও যোগাযোগের জন্য নম্বর দিন।','Enter the patient’s name and provide a contact number.'],
   patient: ['রোগীর নাম','Patient’s name'],
   fullName: ['রোগীর পুরো নাম','Patient’s full name'],
   phone: ['যোগাযোগের মোবাইল নম্বর','Contact mobile number'],
