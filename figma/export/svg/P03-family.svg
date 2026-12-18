@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844"><title>P03 · Book for a parent</title><rect width="100%" height="100%" fill="#f5f9f9"/><rect x="0" y="0" width="390" height="72" rx="0" fill="#ffffff" stroke="none" opacity="1"/>
+<g transform="translate(20,18) scale(0.8181818181818182,0.8181818181818182)"><g ><rect width="44" height="44" rx="14" fill="#006958"/><path fill="#fff" d="M17 10h10v7h7v10h-7v7H17v-7h-7V17h7Z"/><circle cx="34" cy="10" r="5" fill="#ffbd68" stroke="#006958" stroke-width="2"/></g></g>
+<text x="66" y="45" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="25" font-weight="700" fill="#006958" text-anchor="start">পালা</text>
+
+<g transform="translate(236,25) scale(0.8333333333333334,0.8333333333333334)"><g   fill="none" stroke="#006958" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v13H3Z M8 21h8m-4-5v5m-5-9V9m5 3V6m5 6v-2"/></g></g>
+<text x="264" y="39" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="700" fill="#006958" text-anchor="start">সহকারী প্যানেল</text>
+
+<g transform="translate(17,92) scale(0.8333333333333334,0.8333333333333334)"><g   fill="none" stroke="#006958" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></g></g>
+<text x="44" y="106" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="start">ডাক্তারদের তালিকা</text>
+
+<text x="20" y="159" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="26" font-weight="700" fill="#132f3a" text-anchor="start">সিরিয়াল নিন</text>
+<rect x="18" y="184" width="354" height="142" rx="14" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<g transform="translate(34,200) scale(0.62,0.62)"><g  >
+  <rect width="100" height="100" rx="50" fill="#c7ebe3"/>
+  <path d="M26 67Q19 7 50 10T76 67" fill="#223849" />
+  <path d="M12 82Q17 64 50 63T88 82Q52 118 12 82" fill="white"/>
+  <path d="M39 54h22v18L50 87 39 72" fill="#de9267"/>
+  <path d="M35 65l15 11 15-11-12 34h-6" fill="#087d76"/>
+  <path d="M39 61l-9 9 8 3-5 5 14 20m14-37 9 9-8 3 5 5-14 20" fill="#ecf5f5" stroke="#b4cfd4"/>
+  <ellipse cx="50" cy="40" rx="19" ry="23" fill="#de9267"/>
+  <path d="M29 44Q20 10 49 12Q80 9 70 45L66 34Q52 32 44 23Q43 31 33 35Z" fill="#223849"/>
+  <g fill="#223849"><circle cx="42" cy="41" r="1.9"/><circle cx="58" cy="41" r="1.9"/></g>
+  <path d="M39 36q3-2 6 0m10 0q3-2 6 0M45 51q5 4 10 0" fill="none" stroke="#60372f" stroke-width="1.8" stroke-linecap="round"/>
+  
+  <path d="M34 38h14v5q0 5-7 4t-7-9m18 0h14q0 8-7 9t-7-4Zm-4 2h4" fill="none" stroke="#203440" stroke-width="1.6"/>
+  <path d="M34 64q-13 6-6 19m37-19q10 3 10 16" stroke="#275368" stroke-width="2.5" fill="none"/>
+  <circle cx="75" cy="82" r="4.5" fill="#275368"/><circle cx="75" cy="82" r="2.5" fill="#fff"/>
+  </g></g>
+<text x="110" y="221" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="20" font-weight="700" fill="#132f3a" text-anchor="start">ডা. নুসরাত জাহান</text>
+<text x="110" y="248" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="400" fill="#006958" text-anchor="start">মেডিসিন বিশেষজ্ঞ  ·  ৳৬০০</text>
+<text x="34" y="299" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="400" fill="#4d656e" text-anchor="start">আজ, ১৮ ডিসেম্বর</text>
+<text x="354" y="298" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="end">পরবর্তী সিরিয়াল  ১১</text>
+<rect x="18" y="342" width="354" height="456" rx="14" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<text x="36" y="381" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="17" font-weight="700" fill="#132f3a" text-anchor="start">কার জন্য সিরিয়াল?</text>
+<rect x="36" y="402" width="154" height="50" rx="12" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<text x="113" y="432" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#132f3a" text-anchor="middle">নিজের জন্য</text>
+
+<rect x="200" y="402" width="154" height="50" rx="12" fill="#def4eb" stroke="#006958" opacity="1"/>
+<g transform="translate(212,417) scale(0.8333333333333334,0.8333333333333334)"><g   fill="none" stroke="#006958" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g></g>
+<text x="287" y="432" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="middle">অন্যের জন্য</text>
+
+<text x="36" y="481" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="400" fill="#4d656e" text-anchor="start">রোগীর নাম ও আপনার মোবাইল নম্বর দিন।</text>
+<text x="36" y="524" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#132f3a" text-anchor="start">রোগীর নাম</text>
+<rect x="36" y="536" width="318" height="52" rx="11" fill="#ffffff" stroke="#a1bfbb" opacity="1"/><text x="50" y="568" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="400" fill="#132f3a" text-anchor="start">মায়া বেগম</text>
+<text x="36" y="625" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#132f3a" text-anchor="start">যোগাযোগের মোবাইল নম্বর</text>
+<rect x="36" y="637" width="318" height="52" rx="11" fill="#ffffff" stroke="#a1bfbb" opacity="1"/><text x="50" y="669" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="400" fill="#132f3a" text-anchor="start">০১৭০০০০০০০০</text>
+<rect x="36" y="721" width="318" height="52" rx="11" fill="#006958" stroke="none" opacity="1"/><text x="195" y="753" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">সিরিয়াল নিশ্চিত করুন</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="790" viewBox="0 0 1380 790"><title>00 · Start here / User flows</title><rect width="100%" height="100%" fill="#f5f9f9"/><g transform="translate(42,36) scale(0.8181818181818182,0.8181818181818182)"><g ><rect width="44" height="44" rx="14" fill="#006958"/><path fill="#fff" d="M17 10h10v7h7v10h-7v7H17v-7h-7V17h7Z"/><circle cx="34" cy="10" r="5" fill="#ffbd68" stroke="#006958" stroke-width="2"/></g></g>
+<text x="88" y="63" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="25" font-weight="700" fill="#006958" text-anchor="start">পালা</text>
+
+<text x="46" y="145" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="34" font-weight="700" fill="#132f3a" text-anchor="start">Doctor serial booking</text>
+<text x="46" y="189" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="19" font-weight="400" fill="#4d656e" text-anchor="start">One chamber in Kushtia  /  Patient and assistant journeys</text>
+<text x="46" y="258" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="18" font-weight="700" fill="#132f3a" text-anchor="start">Patient or caregiver</text>
+<rect x="46" y="277" width="218" height="60" rx="12" fill="#006958" stroke="none" opacity="1"/>
+<text x="155" y="312" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Find doctor</text>
+
+<g transform="translate(268,299) scale(1,1)"><g><path d="M1 8h30m-7-6 7 6-7 6" fill="none" stroke="#60807a" stroke-width="2"/></g></g>
+<rect x="306" y="277" width="218" height="60" rx="12" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<text x="415" y="312" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="middle">Check availability</text>
+
+<g transform="translate(528,299) scale(1,1)"><g><path d="M1 8h30m-7-6 7 6-7 6" fill="none" stroke="#60807a" stroke-width="2"/></g></g>
+<rect x="566" y="277" width="218" height="60" rx="12" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<text x="675" y="312" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="middle">Self or family</text>
+
+<g transform="translate(788,299) scale(1,1)"><g><path d="M1 8h30m-7-6 7 6-7 6" fill="none" stroke="#60807a" stroke-width="2"/></g></g>
+<rect x="826" y="277" width="218" height="60" rx="12" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<text x="935" y="312" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="middle">Get ticket</text>
+
+<g transform="translate(1048,299) scale(1,1)"><g><path d="M1 8h30m-7-6 7 6-7 6" fill="none" stroke="#60807a" stroke-width="2"/></g></g>
+<rect x="1086" y="277" width="218" height="60" rx="12" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<text x="1195" y="312" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="middle">Confirm attendance</text>
+
+<text x="46" y="386" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="18" font-weight="700" fill="#132f3a" text-anchor="start">Full session</text>
+<rect x="46" y="405" width="218" height="60" rx="12" fill="#006958" stroke="none" opacity="1"/>
+<text x="155" y="440" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">No serials left</text>
+
+<g transform="translate(268,427) scale(1,1)"><g><path d="M1 8h30m-7-6 7 6-7 6" fill="none" stroke="#60807a" stroke-width="2"/></g></g>
+<rect x="306" y="405" width="218" height="60" rx="12" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<text x="415" y="440" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="middle">Choose next day</text>
+
+<g transform="translate(528,427) scale(1,1)"><g><path d="M1 8h30m-7-6 7 6-7 6" fill="none" stroke="#60807a" stroke-width="2"/></g></g>
+<rect x="566" y="405" width="218" height="60" rx="12" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<text x="675" y="440" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="middle">Enter details</text>
+
+<g transform="translate(788,427) scale(1,1)"><g><path d="M1 8h30m-7-6 7 6-7 6" fill="none" stroke="#60807a" stroke-width="2"/></g></g>
+<rect x="826" y="405" width="218" height="60" rx="12" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<text x="935" y="440" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="middle">Book tomorrow</text>
+
+<text x="46" y="514" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="18" font-weight="700" fill="#132f3a" text-anchor="start">Assistant</text>
+<rect x="46" y="533" width="218" height="60" rx="12" fill="#006958" stroke="none" opacity="1"/>
+<text x="155" y="568" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Review queue</text>
+
+<g transform="translate(268,555) scale(1,1)"><g><path d="M1 8h30m-7-6 7 6-7 6" fill="none" stroke="#60807a" stroke-width="2"/></g></g>
+<rect x="306" y="533" width="218" height="60" rx="12" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<text x="415" y="568" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="middle">Set delay</text>
+
+<g transform="translate(528,555) scale(1,1)"><g><path d="M1 8h30m-7-6 7 6-7 6" fill="none" stroke="#60807a" stroke-width="2"/></g></g>
+<rect x="566" y="533" width="218" height="60" rx="12" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<text x="675" y="568" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="middle">Update estimate</text>
+
+<g transform="translate(788,555) scale(1,1)"><g><path d="M1 8h30m-7-6 7 6-7 6" fill="none" stroke="#60807a" stroke-width="2"/></g></g>
+<rect x="826" y="533" width="218" height="60" rx="12" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<text x="935" y="568" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="middle">View ticket</text>
+
+<g transform="translate(1048,555) scale(1,1)"><g><path d="M1 8h30m-7-6 7 6-7 6" fill="none" stroke="#60807a" stroke-width="2"/></g></g>
+<rect x="1086" y="533" width="218" height="60" rx="12" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<text x="1195" y="568" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="middle">Release if needed</text>
+
+<text x="46" y="642" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="18" font-weight="700" fill="#132f3a" text-anchor="start">In the chamber</text>
+<rect x="46" y="661" width="218" height="60" rx="12" fill="#006958" stroke="none" opacity="1"/>
+<text x="155" y="696" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Add walk-in</text>
+
+<g transform="translate(268,683) scale(1,1)"><g><path d="M1 8h30m-7-6 7 6-7 6" fill="none" stroke="#60807a" stroke-width="2"/></g></g>
+<rect x="306" y="661" width="218" height="60" rx="12" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<text x="415" y="696" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="middle">Check in</text>
+
+<g transform="translate(528,683) scale(1,1)"><g><path d="M1 8h30m-7-6 7 6-7 6" fill="none" stroke="#60807a" stroke-width="2"/></g></g>
+<rect x="566" y="661" width="218" height="60" rx="12" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<text x="675" y="696" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="middle">Finish current visit</text>
+
+<g transform="translate(788,683) scale(1,1)"><g><path d="M1 8h30m-7-6 7 6-7 6" fill="none" stroke="#60807a" stroke-width="2"/></g></g>
+<rect x="826" y="661" width="218" height="60" rx="12" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<text x="935" y="696" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="middle">Call next arrival</text>
+
+<rect x="1102" y="58" width="232" height="52" rx="11" fill="#ffffff" stroke="#a1bfbb" opacity="1"/><text x="1218" y="90" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="middle">Design system</text>
+</svg>

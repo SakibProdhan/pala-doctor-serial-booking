@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844"><title>P11 · Booking cancelled</title><rect width="100%" height="100%" fill="#f5f9f9"/><rect x="0" y="0" width="390" height="72" rx="0" fill="#ffffff" stroke="none" opacity="1"/>
+<g transform="translate(20,18) scale(0.8181818181818182,0.8181818181818182)"><g ><rect width="44" height="44" rx="14" fill="#006958"/><path fill="#fff" d="M17 10h10v7h7v10h-7v7H17v-7h-7V17h7Z"/><circle cx="34" cy="10" r="5" fill="#ffbd68" stroke="#006958" stroke-width="2"/></g></g>
+<text x="66" y="45" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="25" font-weight="700" fill="#006958" text-anchor="start">পালা</text>
+
+<g transform="translate(236,25) scale(0.8333333333333334,0.8333333333333334)"><g   fill="none" stroke="#006958" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v13H3Z M8 21h8m-4-5v5m-5-9V9m5 3V6m5 6v-2"/></g></g>
+<text x="264" y="39" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="700" fill="#006958" text-anchor="start">সহকারী প্যানেল</text>
+
+<g transform="translate(17,92) scale(0.8333333333333334,0.8333333333333334)"><g   fill="none" stroke="#006958" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></g></g>
+<text x="44" y="106" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#006958" text-anchor="start">ডাক্তারদের তালিকা</text>
+
+<text x="20" y="159" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="26" font-weight="700" fill="#132f3a" text-anchor="start">সিরিয়াল বাতিল হয়েছে</text>
+<rect x="18" y="196" width="354" height="186" rx="14" fill="#ffffff" stroke="#d9e5e5" opacity="1"/>
+<rect x="36" y="218" width="110" height="38" rx="11" fill="#feeae7" stroke="none" opacity="1"/><text x="91" y="242.5" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="15" font-weight="700" fill="#ad332e" text-anchor="middle">বাতিল</text>
+<text x="36" y="298" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="20" font-weight="700" fill="#132f3a" text-anchor="start">সিরিয়াল ১১ আর কার্যকর নেই।</text>
+<text x="36" y="340" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="400" fill="#4d656e" text-anchor="start">প্রয়োজনে আবার সিরিয়াল নিতে পারবেন।</text>
+<rect x="18" y="410" width="354" height="52" rx="11" fill="#006958" stroke="none" opacity="1"/><text x="195" y="442" font-family="Noto Sans Bengali,Arial,sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">নতুন সিরিয়াল নিন</text>
+</svg>

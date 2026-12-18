@@ -41,9 +41,9 @@ function mobile(id,name,col,row=0){
   screen(id,name,col*464,900+row*954);
   box(0,0,390,72,paper,0,null,'Header');
   logoAt(20,18);
-  symbol('desk',258,25);
-  txt('সহকারী প্যানেল',286,24,15,teal,true);
-  hit('desk',250,10,130,52);
+  symbol('desk',236,25);
+  txt('সহকারী প্যানেল',264,24,15,teal,true);
+  hit('desk',230,10,145,52);
 }
 function intro(title,back='home',caption='ডাক্তারদের তালিকা'){
   symbol('back',17,92);
