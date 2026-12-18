@@ -2,7 +2,9 @@
 
 A Bangla-first serial booking prototype for a district-town doctor's chamber. A patient or family member books a serial, checks how many people are still waiting ahead and can release the place. The assistant manages the same queue.
 
-**Figma design and clickable prototype** — [Add the view-only Figma file link here](FIGMA_LINK_PENDING)
+[Open the Figma design](https://www.figma.com/design/liClQ3gKyrjsaExR1GtXIc/Pala?node-id=2-84) · [Patient prototype](https://www.figma.com/proto/liClQ3gKyrjsaExR1GtXIc/Pala?page-id=0-1&node-id=2-86&scaling=scale-down&content-scaling=fixed) · [Assistant prototype](https://www.figma.com/proto/liClQ3gKyrjsaExR1GtXIc/Pala?page-id=0-1&node-id=2-102&scaling=scale-down&content-scaling=fixed)
+
+Select the patient frame P01 or the assistant frame A01 and choose Present to walk through the design. The user-flow board links directly to the main scenarios.
 
 [User flows](figma/export/svg/00-flow.svg) · [Design system](figma/export/svg/01-kit.svg) · [Design source and screens](figma/) · [Research assumptions](docs/brief.md)
 
