@@ -21,6 +21,7 @@ function save(key,value) {
   try { localStorage.setItem(key,JSON.stringify(value)); } catch {}
 }
 const ticketKey=local?'pala-tickets':'pala-http-tickets';
+let lastRendered='';
 // Both modes have the same interface. Opening the HTML directly uses the local adapter.
 async function api(method,path,data) {
   const url='/api/'+path;
@@ -110,6 +111,7 @@ const fields=(desk=false)=>`<label>রোগীর নাম<input name="name" r
 async function booking(key) {
   const slots=await get('availability'), s=slots.find(slot=>slot.key===key);
   if(!s) return directory();
+  day=Number(key[1]);
   const d=s.doctor, other=slots.find(x=>x.doctor.id===d.id&&x.key!==key);
   const name=`<div class="panel booking-summary">${identity(d)}
     <div class="details"><span>${icon('clock')}${clock(d.start)} থেকে</span><span>ফি <b>৳${bn(d.fee)}</b></span></div>
@@ -231,7 +233,7 @@ function report(e) {
 }
 async function render(quiet=false) {
   const [page,id]=route();
-  if(page==='content') return;
+
   const current=++renderId;
   const previous=location.hash;
   if(!quiet) {closeDialog(); header(page);}
@@ -239,16 +241,18 @@ async function render(quiet=false) {
     const view=await (page==='desk'?assistant():page==='mine'?myBookings():page==='ticket'?ticketView(id):
       page==='book'||page==='full'?booking(id):directory());
     if(current!==renderId || previous!==location.hash || (quiet && modal.open)) return;
-    if(quiet && view===content.dataset.last) return;
+    if(!quiet && document.activeElement?.dataset.do==='refresh') notify('তথ্য আপডেট হয়েছে');
+    if(quiet && view===lastRendered) return;
     const focused=document.activeElement;
     const focusedAction=focused?.dataset.do;
     content.innerHTML=view;
-    content.dataset.last=view;
+    lastRendered=view;
     if($('#search')) filterDoctors();
     if(quiet && focusedAction) [...content.querySelectorAll('[data-do]')].find(b=>b.dataset.do===focusedAction)?.focus({preventScroll:true});
   } catch(e) {
     if(current!==renderId) return;
     if(quiet) return report(e);
+    lastRendered='';
     content.innerHTML=`<div class="narrow panel blank"><h1>${e.code===404?'সিরিয়াল পাওয়া যায়নি':'তথ্য আনা যায়নি'}</h1>${btn('refresh','আবার চেষ্টা করুন')}${link('home','ডাক্তারদের তালিকা','outline')}</div>`;
   }
 }
@@ -285,10 +289,11 @@ async function handle(action) {
     await api('PATCH','tickets/'+id,{status});
     if(location.hash==='#desk') notify('তালিকা আপডেট হয়েছে');
   }
-  if(kind==='refresh') notify('সর্বশেষ তথ্য দেখানো হচ্ছে');
+
   await render();
 }
 document.addEventListener('click',async e=>{
+  if(e.target.closest('.skip')) {e.preventDefault();content.focus();return;}
   const button=e.target.closest('[data-do]');
   if(!button) return;
   button.disabled=true;
@@ -323,12 +328,12 @@ document.addEventListener('submit',async e=>{
       location.hash='ticket/'+ticket.id;
     }
   } catch(error){
-    if(error.code===409 && (await get('availability')).find(s=>s.key===key)?.remaining===0) {await render();notify(error.message);}
+    if(error.code===409 && error.message.includes('সব সিরিয়াল শেষ')) {await render();notify(error.message);}
     else report(error);
   } finally {button.disabled=false;}
 });
 window.addEventListener('hashchange',async()=>{
-  if(location.hash==='#content') return;
+
   await render();window.scrollTo(0,0);content.focus({preventScroll:true});
 });
 function refreshLive(){

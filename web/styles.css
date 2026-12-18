@@ -247,3 +247,9 @@ footer button{text-decoration:underline;min-height:44px;flex-shrink:0}
  .options label{font-size:.96rem}
  .hero p{max-width:72%}
 }
+@media(max-width:375px){
+ nav a{flex:2;white-space:nowrap}
+ nav a:first-child{flex:1.35}
+ .search{padding:0 12px;gap:8px}
+ .search input:not([type=radio]){font-size:1rem}
+}

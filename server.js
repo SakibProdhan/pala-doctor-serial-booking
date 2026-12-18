@@ -11,6 +11,7 @@ const server=http.createServer(async(req,res)=>{
   if(url.startsWith('/api/')) {
     res.setHeader('Content-Type','application/json; charset=utf-8');
     try {
+      req.setEncoding('utf8');
       let raw='';
       for await(const chunk of req) {
         raw+=chunk.toString();
