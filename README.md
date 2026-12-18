@@ -2,9 +2,24 @@
 
 A serial booking design prototype for a district-town doctor's chamber. A patient or family member books a serial, checks how many people are still waiting ahead and can release the place. The assistant manages the same queue.
 
-[Open the Figma design](https://www.figma.com/design/liClQ3gKyrjsaExR1GtXIc/Pala?node-id=2-84) · [Patient prototype](https://www.figma.com/proto/liClQ3gKyrjsaExR1GtXIc/Pala?page-id=0-1&node-id=2-86&scaling=scale-down&content-scaling=fixed) · [Assistant prototype](https://www.figma.com/proto/liClQ3gKyrjsaExR1GtXIc/Pala?page-id=0-1&node-id=2-102&scaling=scale-down&content-scaling=fixed)
+## Explore the design
 
-Select the patient frame P01 or the assistant frame A01 and choose Present to walk through the design. The user-flow board links directly to the main scenarios.
+[Design iteration 02](https://www.figma.com/design/liClQ3gKyrjsaExR1GtXIc/Pala?node-id=33-192) · [Original user flow](https://www.figma.com/design/liClQ3gKyrjsaExR1GtXIc/Pala?node-id=2-84)
+
+[Patient prototype](https://www.figma.com/proto/liClQ3gKyrjsaExR1GtXIc/Pala?page-id=28-116&node-id=33-158&scaling=scale-down&content-scaling=fixed) ·  · [Assistant prototype](https://www.figma.com/proto/liClQ3gKyrjsaExR1GtXIc/Pala?page-id=28-116&node-id=33-183&scaling=scale-down&content-scaling=fixed)
+
+The second Figma iteration uses a sample week of 18–24 December 2026. The exported screens below show the original design for comparison.
+
+## Run the working demo
+
+Use Node.js 20 or newer. Download and extract the source or clone this repository. Open a terminal in the folder containing `server.js`. Run `node server.js` and leave it running.
+
+- [Patient view](http://127.0.0.1:3000/)
+- [Assistant queue](http://127.0.0.1:3000/#desk)
+
+In Codespaces, open forwarded port 3000 and use the same preview address in a second tab with `#desk` at the end. Choose the same doctor and day in both views.
+
+Use fictional information only. The mock API stores bookings in memory and resets when the server restarts. Run `node --test` to check the project.
 
 [User flows](figma/export/svg/00-flow.svg) · [Design system](figma/export/svg/01-kit.svg) · [Design source and screens](figma/) · [Research assumptions](docs/brief.md)
 
