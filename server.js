@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const Queue = require('./web/queue.js');
 const db = Queue.seed();
-const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.woff2':'font/woff2','.svg':'image/svg+xml','.txt':'text/plain'};
+const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.woff':'font/woff','.svg':'image/svg+xml','.txt':'text/plain'};
 const server=http.createServer(async(req,res)=>{
   const url = new URL(req.url,'http://localhost').pathname;
   res.setHeader('Cache-Control','no-store');
