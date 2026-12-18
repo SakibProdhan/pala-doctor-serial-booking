@@ -11,11 +11,12 @@ const patientCopy = {
   hero: ['ডাক্তারের সিরিয়াল নিন','Book a doctor visit'],
   intro: ['নিজের বা পরিবারের জন্য বুক করুন। ঘরে বসেই দেখুন কতজন বাকি।','Book for yourself or family. Track the queue from home.'],
   find: ['ডাক্তারের নাম বা বিভাগ খুঁজুন','Search by doctor or specialty'],
-  day: ['দিন বেছে নিন','Choose a day'],
+  day: ['তারিখ বেছে নিন','Choose a date'],
+  bookingDate: ['বুকিংয়ের তারিখ','Booking date'],
+  deskDate: ['রোগী দেখার তারিখ','Clinic date'],
   today: ['আজ','Today'],
   tomorrow: ['আগামীকাল','Tomorrow'],
-  date0: ['আজ, ১৮ ডিসেম্বর','Today, 18 Dec'],
-  date1: ['আগামীকাল, ১৯ ডিসেম্বর','Tomorrow, 19 Dec'],
+
   all: ['ডাক্তারদের তালিকা','All doctors'],
   none: ['ডাক্তার খুঁজে পাওয়া যায়নি','No matching doctors'],
   showAll: ['সব ডাক্তার দেখুন','Show all doctors'],
@@ -78,7 +79,7 @@ const patientCopy = {
   release: ['বাতিল করলে জায়গাটি অন্য কেউ নিতে পারবেন।','Someone else can take this place if you cancel.'],
   keep: ['সিরিয়াল রাখুন','Keep my booking'],
   yesCancel: ['হ্যাঁ, বাতিল করুন','Yes, cancel'],
-  demo: ['ডেমো · ১৮ ডিসেম্বর ২০২৬ · কাল্পনিক তথ্য ব্যবহার করুন','Demo · 18 Dec 2026 · Use fictional details'],
+  demo: ['ডেমো · কাল্পনিক তথ্য ব্যবহার করুন','Demo · Use fictional details'],
   reset: ['ডেমো রিসেট','Reset demo'],
   resetTitle: ['ডেমো রিসেট করবেন?','Reset the demo?'],
   erase: ['ডেমোর সব নতুন সিরিয়াল মুছে যাবে।','All new demo bookings will be deleted.'],
@@ -102,7 +103,7 @@ const englishDoctors = {
 // The existing mock sends these messages in Bangla in both HTTP and offline mode.
 const englishErrors = {
   'ঠিকানা পাওয়া যায়নি।':'Address not found.',
-  'তালিকা পাওয়া যায়নি।':'Session not found.',
+  'তালিকা পাওয়া যায়নি।':'This date is no longer available. Choose another date.',
   'সঠিক সময় বেছে নিন।':'Choose a valid time.',
   'রোগীর পুরো নাম লিখুন।':'Enter the patient’s full name.',
   '১১ সংখ্যার সঠিক মোবাইল নম্বর লিখুন।':'Enter a valid 11-digit mobile number.',

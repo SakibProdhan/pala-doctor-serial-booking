@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const source = name => fs.readFileSync(path.join(__dirname, '..', 'web', name), 'utf8');
 
 // Load the same four browser scripts with a tiny stand-in for the page.
-// This checks the rendered HTML. The real browser exercise is in START-HERE.md.
+// This checks the rendered HTML. Use the README walkthrough to check the experience in a browser.
 function screen() {
   const nodes = {'#top':{}, '#content':{}, '#dialog':{}, '.skip':{}, 'footer span':{}, 'footer button':{}, '#notice':{}};
   const storage = new Map();
@@ -36,7 +36,7 @@ test('Switching languages keeps the patient portal separate and the desk reachab
   assert.doesNotMatch(header(),/#desk|সহকারী/);
   assert.match(body(),/Dr. Nusrat Jahan/);
   assert.match(body(),/Fully booked/);
-  assert.match(await run("booking('s0')"),/Tomorrow, 19 Dec · 10 left/);
+  assert.match(await run("booking(Queue.sessionKey('s',dates[0]))"),/Tomorrow, .* · 10 left/);
   assert.equal(run("errorText('রোগীর পুরো নাম লিখুন।')"),'Enter the patient’s full name.');
   context.location.hash='#desk';
   await run('render()');
@@ -51,17 +51,40 @@ test('Switching languages keeps the patient portal separate and the desk reachab
 test('The two languages share one booking, delay and cancellation', async()=>{
   const {run,ready}=screen();
   await ready;
-  await run("api('POST','bookings/n0',{who:'family', name:'Demo Maya', phone:'০১৭০০০০০০০০'})");
-  const view=()=>run("ticketView('n0-11')");
+  await run("api('POST','bookings/'+Queue.sessionKey('n',dates[0]),{who:'family', name:'Demo Maya', phone:'০১৭০০০০০০০০'})");
+  const view=()=>run("ticketView(Queue.sessionKey('n',dates[0])+'-11')");
   assert.match(await view(),/সিরিয়াল<strong>১১/);
   await run("changeLanguage('en')");
   assert.match(await view(),/Serial<strong>11/);
   assert.match(await view(),/5:10 pm – 5:25 pm/);
-  await run("api('PATCH','sessions/n0',{delay:30})");
+  await run("api('PATCH','sessions/'+Queue.sessionKey('n',dates[0]),{delay:30})");
   assert.match(await view(),/5:40 pm – 5:55 pm/);
   assert.match(await view(),/Demo Maya/);
-  await run("api('PATCH','tickets/n0-11',{status:'cancelled'})");
+  await run("api('PATCH','tickets/'+Queue.sessionKey('n',dates[0])+'-11',{status:'cancelled'})");
   assert.match(await view(),/Booking cancelled/);
   await run("changeLanguage('bn')");
   assert.match(await view(),/সিরিয়াল বাতিল হয়েছে/);
+});
+
+test('The patient and assistant see the same seven dates with localized weekdays',async()=>{
+  const {run,ready,context,nodes}=screen();
+  await ready;
+  const iso=run('dates[6]');
+  const choices=()=>run("dateChoices(Queue.request(Queue.seed(),'GET','/api/availability'),'list',dates[0])");
+  const bn=choices();
+  assert.equal((bn.match(/class="day-option"/g)||[]).length,7);
+  assert.equal((bn.match(/aria-pressed="true"/g)||[]).length,1);
+  assert.match(bn,/শুক্রবার/);
+  await run("changeLanguage('en')");
+  const en=choices();
+  assert.match(en,/Friday/);
+  assert.ok(en.includes(iso));
+  await run("pickDate('list',dates[6])");
+  assert.ok(nodes['#content'].innerHTML.includes('#book/n'+iso.replaceAll('-','')));
+  const specific=run("dateChoices(Queue.request(Queue.seed(),'GET','/api/availability'),'book',dates[1],'s')");
+  assert.match(specific,/aria-pressed="false" disabled>/);
+  context.location.hash='#desk';
+  await run("pickDate('desk',dates[6])");
+  assert.equal(run('deskKey'),'n'+iso.replaceAll('-',''));
+  assert.ok(nodes['#content'].innerHTML.includes(run('dayName(dates[6])')));
 });

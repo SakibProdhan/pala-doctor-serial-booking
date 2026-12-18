@@ -12,13 +12,13 @@ function translate(key,values={}) {
 }
 const number = n => english()?String(n):bn(n);
 const doctorText = d => english()?(englishDoctors[d.id]||d):d;
-const dayName = key => translate(key.endsWith('0')?'date0':'date1');
+let dates=Queue.week();
 const time = min => number((Math.floor(min/60)%12||12)+':'+String(min%60).padStart(2,'0'));
 const period = min => min<1080?'বিকেল':min<1140?'সন্ধ্যা':'রাত';
 const clock = min => english()?time(min)+(min%1440<720?' am':' pm'):period(min)+' '+time(min);
 const timeRange = min => english()?clock(min)+' – '+clock(min+15):clock(min)+' – '+time(min+15);
 const home='#home';
-let day=0, deskKey='n0', deskFilter='active', query='', toastTimer, renderId=0;
+let day='', deskDoctor='n', deskDate='', deskKey='', deskFilter='active', query='', toastTimer, renderId=0;
 const local = document.documentElement.dataset.api==='local';
 let memory={};
 function load(key,initial) {
@@ -30,7 +30,7 @@ function save(key,value) {
   try { localStorage.setItem(key,JSON.stringify(value)); } catch {}
 }
 patientLanguage=load('pala-language','bn')==='en'?'en':'bn';
-const ticketKey=local?'pala-tickets':'pala-http-tickets';
+const ticketKey=local?'pala-week-tickets':'pala-week-http-tickets';
 let lastRendered='';
 // Both modes have the same interface. Opening the HTML directly uses the local adapter.
 async function api(method,path,data) {
@@ -42,9 +42,9 @@ async function api(method,path,data) {
     return result;
   }
   const perform=()=>{
-    const db=load('pala-db',null)||Queue.seed();
+    const db=load('pala-week-db',null)||Queue.seed();
     const result=Queue.request(db,method,url,data);
-    if(method!=='GET') save('pala-db',db);
+    if(method!=='GET') save('pala-week-db',db);
     return result;
   };
   if(method!=='GET' && navigator.locks) return navigator.locks.request('pala-queue',perform);
@@ -96,30 +96,108 @@ function header(page) {
   </div>`;
 }
 
-// Preserve the in-progress booking in memory for this redraw only. Never store the draft.
 async function changeLanguage(next) {
   if(deskPage() || !['bn','en'].includes(next) || patientLanguage===next) return;
-  const form=$('#booking');
-  const draft=form && Object.fromEntries(new FormData(form));
-  const errorMessage=form?.querySelector('.error').dataset.message;
-  const page=location.hash;
   patientLanguage=next;
   save('pala-language',next);
   $('#notice').textContent='';
   await render();
-  if(location.hash!==page || next!==patientLanguage) return;
-  const replacement=$('#booking');
-  if(draft && replacement && form.dataset.key===replacement.dataset.key) {
-    for(const key of ['name','phone','who']) replacement.elements.namedItem(key).value=draft[key];
-    $('#family-tip').hidden=draft.who!=='family';
-    if(errorMessage!==undefined) showError(replacement.querySelector('.error'),errorMessage);
-  }
   $(`[data-do="language:${next}"]`)?.focus({preventScroll:true});
 }
-function days(selected,prefix) {
-  return `<div class="switch" role="group" aria-label="${translate('day')}">${[0,1].map(i=>
-    `<button data-do="${prefix}:${i}" aria-pressed="${i===selected}">${translate(i?'tomorrow':'today')}</button>`).join('')}</div>`;
+
+// Copy the unsent fields only for a redraw of the same doctor's booking form.
+function replaceView(view) {
+  const old=$('#booking');
+  const draft=old && Object.fromEntries(new FormData(old));
+  const error=old?.querySelector('.error').dataset.message;
+  content.innerHTML=view;
+  const form=$('#booking');
+  if(!form || !draft || form.dataset.key[0]!==old.dataset.key[0]) return;
+  for(const key of ['name','phone','who']) form.elements.namedItem(key).value=draft[key];
+  $('#family-tip').hidden=draft.who!=='family';
+  if(error!==undefined && form.dataset.key===old.dataset.key) showError(form.querySelector('.error'),error);
 }
+// Build the picker from the API's seven clinic dates. Never parse a translated label.
+const weekdays = {
+  bn:['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'],
+  en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']
+};
+const months = {
+  bn:['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'],
+  en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
+};
+function dateParts(iso) {
+  const d=new Date(iso+'T00:00:00Z');
+  const locale=english()?'en':'bn';
+  const weekday=weekdays[locale][d.getUTCDay()];
+  const date=number(d.getUTCDate())+' '+months[locale][d.getUTCMonth()];
+  const relative=iso===dates[0]?translate('today'):iso===dates[1]?translate('tomorrow'):'';
+  return {weekday,date,relative,year:number(d.getUTCFullYear())};
+}
+function dayName(iso) {
+  const {weekday,date,relative}=dateParts(iso);
+  return (relative||weekday)+', '+date;
+}
+function updateDates(slots) {
+  dates=[...new Set(slots.map(s=>s.date))].sort();
+}
+function dateField(selected,mode) {
+  const label=translate(mode==='desk'?'deskDate':'bookingDate');
+  return `<button type="button" class="date-field" id="pick-date" data-do="calendar:${mode}" aria-haspopup="dialog">
+    ${icon('calendar')}<span><small>${label}</small><b>${dayName(selected)}</b></span>
+    <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 9 7 7 7-7"/></svg>
+  </button>`;
+}
+function dateChoices(slots,mode,current,doctor) {
+  const forDoctor=mode==='book';
+  return `<div class="date-choices">${dates.map(iso=>{
+    const session=slots.find(s=>s.date===iso&&s.doctor.id===doctor);
+    const unavailable=forDoctor && !session?.remaining;
+    const {weekday,date,relative,year}=dateParts(iso);
+    const selected=current===iso;
+    const extra=forDoctor?(unavailable?translate('full'):translate('left',{n:number(session.remaining)})):relative;
+    return `<button type="button" class="day-option" data-do="pick:${mode}:${iso}"
+       aria-pressed="${selected}" ${unavailable?'disabled':''}>
+       <span class="weekday">${weekday}</span>
+       <time datetime="${iso}">${date}<span class="sr-only"> ${year}</span></time>
+       <span class="day-extra">${extra}</span>
+       <span class="day-mark">${selected?icon('check'):''}</span>
+    </button>`;
+  }).join('')}</div>`;
+}
+async function openDates(mode) {
+  const page=location.hash;
+  const slots=await get('availability');
+  if(page!==location.hash) return;
+  updateDates(slots);
+  const current=mode==='desk'?deskDate:day;
+  const doctor=mode==='book'?route()[1]?.[0]:deskDoctor;
+  const start=dateParts(dates[0]), end=dateParts(dates.at(-1));
+  const range=start.date+(start.year===end.year?'':' '+start.year)+' – '+end.date+' '+end.year;
+  showDialog(translate('day'),`<div class="calendar-body">
+    <p>${icon('calendar')}${range}</p>
+    ${dateChoices(slots,mode,current,doctor)}
+  </div>`);
+  const selected=modal.querySelector('.day-option[aria-pressed="true"]:enabled');
+  (selected||modal.querySelector('.day-option:enabled'))?.focus({preventScroll:true});
+}
+async function pickDate(mode,iso) {
+  if(!dates.includes(iso)) return;
+  closeDialog();
+  if(mode==='desk') {
+    deskDate=iso;
+    deskFilter='active';
+  } else {
+    day=iso;
+    if(mode==='book') {
+      const key=Queue.sessionKey(route()[1][0],iso);
+      history.replaceState(null,'','#book/'+key);
+    }
+  }
+  await render();
+  $('#pick-date')?.focus({preventScroll:true});
+}
+
 function identity(doctor) {
   const d=doctorText(doctor);
   return `<div class="identity">${avatar(doctor.id)}<div><h2>${d.name}</h2><div class="specialty">${d.specialty}</div><small>${d.degree}</small></div></div>`;
@@ -136,7 +214,9 @@ function doctorCard(s) {
 }
 async function directory() {
   const [doctors,slots]=await Promise.all([get('doctors'),get('availability')]);
-  const cards=doctors.map(d=>doctorCard(slots.find(s=>s.key===d.id+day))).join('');
+  updateDates(slots);
+  if(!dates.includes(day)) day=dates[0];
+  const cards=doctors.map(d=>doctorCard(slots.find(s=>s.doctor.id===d.id && s.date===day))).join('');
   return `<div class="wrap">
     <section class="hero">
       <div><div class="place">${icon('pin')}${translate('clinic')}</div>
@@ -146,9 +226,9 @@ async function directory() {
     </section>
     <div class="toolbar">
       <label class="search">${icon('search')}<input id="search" type="search" aria-label="${translate('find')}" placeholder="${translate('find')}" value="${html(query)}"></label>
-      ${days(day,'day')}
+      ${dateField(day,'list')}
     </div>
-    <div class="list-title"><h2>${translate('all')}</h2><span>${icon('calendar')}${dayName('x'+day)}</span></div>
+    <div class="list-title"><h2>${translate('all')}</h2><span>${dateParts(day).weekday} · ${dateParts(day).date}</span></div>
     <div class="cards">${cards}</div>
     <section class="panel blank" id="no-match" hidden><h2>${translate('none')}</h2>${btn('clear',translate('showAll'),'outline')}</section>
     </div>`;
@@ -165,21 +245,25 @@ const fields=(desk=false)=>`<label>${translate('patient')}<input name="name" req
 async function booking(key) {
   const slots=await get('availability'), s=slots.find(slot=>slot.key===key);
   if(!s) return directory();
-  day=Number(key[1]);
-  const d=s.doctor, other=slots.find(x=>x.doctor.id===d.id&&x.key!==key);
+  updateDates(slots);
+  day=s.date;
+  const d=s.doctor;
+  const alternatives=slots.filter(x=>x.doctor.id===d.id && x.remaining && x.key!==key);
+  const other=alternatives.find(x=>x.date>day)||alternatives[0];
   const name=`<div class="panel booking-summary">${identity(d)}
     ${visitDetails(d)}
     <p class="place">${icon('pin')}${translate('clinic')} · ${translate('room')} ${number(d.room)}</p>
     ${delayNote(s)}</div>`;
   if(!s.remaining) return `<div class="narrow">${back('home',translate('all'))}${name}
-    <section class="panel blank"><h1>${translate('full')}</h1><p>${translate('unavailable',{date:dayName(key)})}</p>
-    ${other.remaining?link('book/'+other.key,dayName(other.key)+' · '+translate('left',{n:number(other.remaining)})):''}
+    ${dateField(day,'book')}
+    <section class="panel blank"><h1>${translate('full')}</h1><p>${translate('unavailable',{date:dayName(day)})}</p>
+    ${other?link('book/'+other.key,dayName(other.date)+' · '+translate('left',{n:number(other.remaining)})):''}
     ${link('home',translate('differentDoctor'),'outline')}</section></div>`;
   return `<div class="narrow">${back('home',translate('all'))}
     <h1>${translate('book')}</h1>
     ${name}
     <form class="panel form" id="booking" data-key="${key}" novalidate>
-      <div class="date-line">${icon('calendar')}<b>${dayName(key)}</b><span>${translate('next')} <b>${number(s.next)}</b></span></div>
+      <div class="date-line">${dateField(day,'book')}<span>${translate('next')} <b>${number(s.next)}</b></span></div>
       <fieldset><legend>${translate('who')}</legend>
         <div class="options"><label><input type="radio" name="who" value="self" checked>${translate('self')}</label>
         <label><input type="radio" name="who" value="family">${translate('family')}</label></div>
@@ -195,7 +279,7 @@ async function myBookings() {
   const tickets=data.filter(Boolean);
   return `<div class="narrow"><h1>${translate('mine')}</h1><p>${translate('onDevice')}</p>
   ${tickets.map(t=>`<a class="panel mine" href="#ticket/${t.id}"><div><div class="row"><h2>${html(t.name)}</h2>${badge(t.status)}</div>
-  <p>${doctorText(t.doctor).name} · ${dayName(t.key)}</p>${delayNoteForTicket(t)}</div><strong>${number(t.no)}</strong></a>`).join('')||
+  <p>${doctorText(t.doctor).name} · ${dayName(t.date)}</p>${delayNoteForTicket(t)}</div><strong>${number(t.no)}</strong></a>`).join('')||
     `<div class="panel blank">${icon('ticket')}<h2>${translate('empty')}</h2></div>`}
   ${link('home',translate('new'),'outline','plus')}</div>`;
 }
@@ -209,7 +293,7 @@ async function ticketView(id) {
     <div class="row"><h1>${heading}</h1>${btn('refresh',translate('refresh'),'plain compact','refresh')}</div>
     ${delayNoteForTicket(t)}
     <section class="pass ${cancelled?'void':''}">
-    <div class="patient"><div><span>${dayName(t.key)}</span><h2>${html(t.name)}</h2></div><div>${translate('serial')}<strong>${number(t.no)}</strong></div></div>
+    <div class="patient"><div><span>${dayName(t.date)}</span><h2>${html(t.name)}</h2></div><div>${translate('serial')}<strong>${number(t.no)}</strong></div></div>
     ${active?`<div class="progress"><span>${translate('current')} <b>${t.current?number(t.current):'—'}</b></span><span>${translate('ahead')} <b>${translate('count',{n:number(t.ahead)})}</b></span></div>`:''}
     </section>
     <div class="panel visit">
@@ -235,7 +319,11 @@ function rowActions(t,isBusy) {
   }
 }
 async function assistant() {
-  const [s,doctors]=await Promise.all([get('sessions/'+deskKey),get('doctors')]);
+  const [slots,doctors]=await Promise.all([get('availability'),get('doctors')]);
+  updateDates(slots);
+  if(!dates.includes(deskDate)) deskDate=dates[0];
+  deskKey=Queue.sessionKey(deskDoctor,deskDate);
+  const s=await get('sessions/'+deskKey);
   const live=s.rows.find(t=>t.status==='serving');
   const filters={active:'অপেক্ষায়',booked:'সাড়া বাকি',missed:'ডাক মিস',all:'সব'};
   const visible=s.rows.filter(t=>deskFilter==='active'?Queue.active(t):deskFilter==='all'||t.status===deskFilter);
@@ -243,8 +331,8 @@ async function assistant() {
   return `<div class="wrap">
     <div class="row desk-title"><div><div class="place">${icon('pin')}${translate('clinic')}</div><h1>সিরিয়াল ব্যবস্থাপনা</h1></div>
     ${s.remaining?btn('walk','নতুন রোগী যোগ করুন','primary','plus'):alertBox('সব সিরিয়াল শেষ')}</div>
-    <div class="row desk-controls"><select aria-label="ডাক্তার" id="choose-doc">${doctors.map(d=>`<option value="${d.id}" ${d.id===deskKey[0]?'selected':''}>${d.name}</option>`).join('')}</select>
-    ${days(Number(deskKey[1]),'deskday')}
+    <div class="row desk-controls"><select aria-label="ডাক্তার" id="choose-doc">${doctors.map(d=>`<option value="${d.id}" ${d.id===deskDoctor?'selected':''}>${d.name}</option>`).join('')}</select>
+    ${dateField(deskDate,'desk')}
     ${btn('delay',s.delay?bn(s.delay)+' মিনিট দেরি':'দেরি জানাবেন','outline','clock')}</div>
     <div class="stats">
       <div class="now"><div>এখন দেখছেন</div><strong>${live?bn(live.no):'—'}</strong>
@@ -299,7 +387,7 @@ async function render(quiet=false) {
     if(quiet && view===lastRendered) return;
     const focused=document.activeElement;
     const focusedAction=focused?.dataset.do;
-    content.innerHTML=view;
+    replaceView(view);
     lastRendered=view;
     if($('#search')) filterDoctors();
     if(quiet && focusedAction) [...content.querySelectorAll('[data-do]')].find(b=>b.dataset.do===focusedAction)?.focus({preventScroll:true});
@@ -314,19 +402,19 @@ async function handle(action) {
   const [kind,id,status]=action.split(':');
   if(kind==='language') return changeLanguage(id);
   if(kind==='close') return closeDialog();
-  if(kind==='day') day=Number(id);
-  if(kind==='deskday'){deskKey=deskKey[0]+id;deskFilter='active';}
+  if(kind==='calendar') return openDates(id);
+  if(kind==='pick') return pickDate(id,status);
   if(kind==='filter') deskFilter=id;
   if(kind==='clear') query='';
   if(kind==='reset') return showDialog(translate('resetTitle'),`<p>${translate('erase')}</p>${btn('close',translate('back'),'outline wide')}${btn('erase',translate('yesReset'),'danger plain wide')}`);
   if(kind==='erase') {
     await api('POST','reset',{});
-    save(ticketKey,[]); day=0; query=''; deskKey='n0';deskFilter='active';
+    save(ticketKey,[]); day=''; query=''; deskDate='';deskDoctor='n';deskKey='';deskFilter='active';
     closeDialog();
     if(!deskPage() && location.hash!==home) {location.hash=home;return;}
   }
   if(kind==='walk') return showDialog('সরাসরি আসা রোগী',`<form id="walk" class="form" data-key="${deskKey}" novalidate>
-    <p>${dayName(deskKey)} · ${html($('#choose-doc').selectedOptions[0].text)}</p>
+    <p>${dayName(deskDate)} · ${html($('#choose-doc').selectedOptions[0].text)}</p>
     <input type="hidden" name="who" value="desk">${fields(true)}
     <button class="btn primary" type="submit">তালিকায় যোগ করুন</button></form>`);
   if(kind==='delay') return showDialog('ডাক্তার কতক্ষণ দেরি করবেন?',`<p>রোগীর সিরিয়ালে নতুন সম্ভাব্য সময় দেখা যাবে।</p>
@@ -337,7 +425,7 @@ async function handle(action) {
   }
   if(kind==='cancel') {
     const t=await get('tickets/'+id);
-    return showDialog(translate('cancelTitle'),`<p>${html(t.name)} · ${translate('serial')} ${number(t.no)}<br>${doctorText(t.doctor).name} · ${dayName(t.key)}</p>
+    return showDialog(translate('cancelTitle'),`<p>${html(t.name)} · ${translate('serial')} ${number(t.no)}<br>${doctorText(t.doctor).name} · ${dayName(t.date)}</p>
     <p>${translate('release')}</p>${btn('close',translate('keep'),'outline wide')}${btn('status:'+id+':cancelled',translate('yesCancel'),'destructive wide')}`);
   }
   if(kind==='status') {
@@ -351,6 +439,11 @@ document.addEventListener('click',async e=>{
   if(e.target.closest('.skip')) {e.preventDefault();content.focus();return;}
   const button=e.target.closest('[data-do]');
   if(!button) return;
+  // The dialog remembers the trigger for keyboard focus on close.
+  if(button.dataset.do.startsWith('calendar:')) {
+    try {await handle(button.dataset.do);} catch(error) {report(error);}
+    return;
+  }
   button.disabled=true;
   try {await handle(button.dataset.do);}
   catch(error){report(error);}
@@ -361,7 +454,7 @@ document.addEventListener('input',e=>{
 });
 document.addEventListener('change',e=>{
   if(e.target.name==='who') $('#family-tip').hidden=e.target.value!=='family';
-  if(e.target.id==='choose-doc') {deskKey=e.target.value+deskKey[1];deskFilter='active';render();}
+  if(e.target.id==='choose-doc') {deskDoctor=e.target.value;deskFilter='active';render();}
 });
 document.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -379,11 +472,11 @@ document.addEventListener('submit',async e=>{
     } else {
       const ids=load(ticketKey,[]).filter(x=>x!==ticket.id);
       save(ticketKey,[ticket.id,...ids]);
-      deskKey=key;
+      deskDoctor=key[0];deskDate=ticket.date;
       location.hash='ticket/'+ticket.id;
     }
   } catch(error){
-    if(error.code===409 && error.message.includes('সব সিরিয়াল শেষ')) {await render();notify(errorText(error.message));}
+    if(error.code===404 || (error.code===409 && error.message.includes('সব সিরিয়াল শেষ'))) {await render();notify(errorText(error.message));}
     else report(error);
   } finally {button.disabled=false;}
 });
@@ -393,7 +486,10 @@ window.addEventListener('hashchange',async()=>{
 });
 function refreshLive(){
   if(document.hidden || modal.open || document.activeElement.tagName==='SELECT') return;
+  const midnight=dates[0]!==Queue.today();
+  if(midnight) dates=Queue.week();
   if(['ticket','mine','desk'].includes(route()[0])) render(true);
+  else if(midnight && ($('#search') || ['book','full'].includes(route()[0]))) render();
 }
 setInterval(refreshLive,10000);
 window.addEventListener('storage',refreshLive);
