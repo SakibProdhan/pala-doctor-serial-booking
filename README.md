@@ -1,6 +1,6 @@
 # পালা · Pala
 
-A Bangla-first serial booking prototype for a district-town doctor's chamber. A patient or family member books a serial, checks how many people are still waiting ahead and can release the place. The assistant manages the same queue.
+A serial booking design prototype for a district-town doctor's chamber. A patient or family member books a serial, checks how many people are still waiting ahead and can release the place. The assistant manages the same queue.
 
 [Open the Figma design](https://www.figma.com/design/liClQ3gKyrjsaExR1GtXIc/Pala?node-id=2-84) · [Patient prototype](https://www.figma.com/proto/liClQ3gKyrjsaExR1GtXIc/Pala?page-id=0-1&node-id=2-86&scaling=scale-down&content-scaling=fixed) · [Assistant prototype](https://www.figma.com/proto/liClQ3gKyrjsaExR1GtXIc/Pala?page-id=0-1&node-id=2-102&scaling=scale-down&content-scaling=fixed)
 
@@ -14,22 +14,6 @@ Select the patient frame P01 or the assistant frame A01 and choose Present to wa
 
 ![Assistant queue](figma/export/svg/A01-desk.svg)
 
-## Run
-
-Use fictional information only. Both roles are accessible in this demonstration.
-
-- **Instant demo** — Open `web/index.html` in a recent browser. The local adapter uses browser storage. Use the same tab for both roles. The illustrated UI and Bangla fonts work offline.
-- **HTTP mock** — With Node.js 20 or newer, run `node server.js` at the repository root and open [127.0.0.1:3000](http://127.0.0.1:3000). No dependency installation is needed. Open another tab at [the assistant desk](http://127.0.0.1:3000/#desk) to see both roles. Sessions reset when the server restarts.
-- **Tests** — Run `node --test`. The tests exercise the queue, mock request handler and Figma plan. The drawing test uses a test double.
-- **Reset** — Choose ডেমো রিসেট in the footer and confirm. This resets the shared demo and the current browser's saved ticket list.
-
-## Walk through a booking
-
-1. In today's list, choose ডা. নুসরাত জাহান. Select অন্যের জন্য. Enter মায়া বেগম and the sample number `01700000000`. Bangla digits work too.
-2. Submit. The seeded queue issues serial ১১. Serial ৬ is in the chamber, four people are waiting ahead and the estimate is ৫:১০–৫:২৫. Choose হ্যাঁ, আসব.
-3. Open সহকারী প্যানেল. The assistant sees আসবেন for serial ১১. Choose দেরি জানাবেন and ৩০ মিনিট.
-4. Open আমার সিরিয়াল and select the ticket. The new estimate is ৫:৪০–৫:৫৫. The number is unchanged. Cancel, confirm, then check remaining capacity.
-5. On the doctor list, try ডা. সাদিয়া হক. Today's list is full. Choose tomorrow. At the assistant desk, try a walk-in without a phone, finish the current visit, call an arrived patient or restore a missed turn.
 
 ## Decisions
 
@@ -61,9 +45,3 @@ All routes use JSON. A session key is doctor ID plus day index. For example `n0`
 | POST | `/api/reset` | Restore the fictional queue |
 
 Invalid input returns 400. Unknown resources return 404. Duplicate bookings, exhausted capacity and invalid transitions return 409.
-
-## Limits and authorship
-
-This is an assessment prototype. It has no authentication, real notifications, database, role isolation, secure ticket recovery or production privacy controls. The HTTP mock binds to loopback. The static version shares data within one browser origin and does not synchronise across devices. The assistant panel is intentionally visible to reviewers. Never use the prototype for real patient information.
-
-AI assistance was used for the design exploration, interface, code, design generator, documentation and testing. The commit history records that assistance. The product assumptions have not been field-tested. Noto Sans Bengali is bundled under the [included font licence](web/FONT-LICENSE.txt).
