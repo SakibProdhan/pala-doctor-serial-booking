@@ -34,29 +34,33 @@ Use fictional information only. The mock API stores bookings in memory and reset
 
 **Users and scope.** The design assumes a single clinic in Kushtia, Bangladesh. It prioritises the patient who knows the doctor, a child booking on a parent's behalf and a busy assistant switching from paper. A searchable list shows fee, opening time and capacity before asking for any details. The prototype leaves out medical records, payments, chat and prescriptions.
 
-**Language and readability.** The brief uses the familiar term “serial”. The interface keeps সিরিয়াল, uses Bangla labels with supporting icons and accepts both Bangla and Latin digits. The browser uses 17 px base text, prominent ticket numbers, 52 px primary actions, visible focus indicators and text labels for every status. The main flow has no password, date picker or calendar grid. The assistant queue uses a table on wide screens and stacks actions below each patient on phones. The design still needs usability sessions with people of different ages and reading preferences.
+**Language and readability.** Bangla is the default. Patients can switch to English without retyping a family booking. Staff open the queue separately at `#desk`. This keeps queue controls off the patient screen.
 
 **Caregiver booking.** The patient name and the contact number may belong to different people. A caregiver can hold multiple tickets. Duplicate checking is deliberately limited to the same name, number and session. The desk accepts walk-ins without a phone.
 
 **No-shows.** The client's estimate of about 30% is a starting point. A booked patient can say they plan to come or explicitly cancel. The assistant sees a separate সাড়া বাকি list for manual follow-up. No response never cancels a place. Only the assistant marks physical arrival. Missed turns can be restored. One explicit cancellation frees one place. New bookings join the end, which avoids changing a number someone may have written down. The hypothesis is that making cancellation visible and follow-up easier will reduce wasted capacity. This has not been measured. SMS reminders are a future experiment.
 
-**Timing.** The two dates and clock are fixed demo scenarios for 18–19 December 2026. Today's example starts at 4:30 pm or the session opening time, whichever is later. Each completed consultation after that point advances the simulated clock by eight minutes. Each waiting person ahead and the current consultation add eight minutes. The page adds the assistant's delay and displays a 15-minute window. It suggests arriving 15 minutes early. These are test assumptions. In practice, use actual consultation durations and verify the estimate against patient arrival times.
+**Timing.** The web app offers today and the next six days in Bangladesh time. I chose a short list of weekdays to let families plan ahead without navigating a calendar grid. The extra tap is a trade-off. Today is selected by default. The Figma example uses a fixed week.
 
 **Shared state.** The UI refreshes ticket and desk views every ten seconds while visible, on focus, and on local storage changes. An assistant can finish the current visit and call an arrived patient. The queue prevents two simultaneous consultations in a session. The frontend and HTTP adapter both use the rules in `web/queue.js`. The frontend covers more actions than the fixed design prototype.
 
 ## API
 
-All routes use JSON. A session key is doctor ID plus day index. For example `n0` is Nusrat today and `n1` is tomorrow.
+Requests and responses use JSON. Read the session key for the selected doctor and date from `GET /api/availability`. For example, `n20261218` means Dr. Nusrat Jahan on 18 December 2026. Use the actual key returned for a bookable date and the ticket ID returned by the booking.
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
-| GET | `/api/doctors` | List fictional doctors |
-| GET | `/api/availability` | Capacity, next number, current number and delay |
-| GET | `/api/sessions/n0` | Assistant queue |
-| POST | `/api/bookings/n0` | Create with `name`, `phone` and `who` set to `self`, `family` or `desk` |
-| GET | `/api/tickets/n0-11` | Ticket, people ahead and estimate in minutes after midnight |
-| PATCH | `/api/tickets/n0-11` | Change `status` to an allowed next state |
-| PATCH | `/api/sessions/n0` | Set `delay` to 0, 15, 30 or 60 minutes |
-| POST | `/api/reset` | Restore the fictional queue |
+| GET | `/api/doctors` | List the fictional doctors |
+| GET | `/api/availability` | Return dates, session keys, availability and delays |
+| GET | `/api/sessions/{key}` | Load the queue for one doctor and date |
+| POST | `/api/bookings/{key}` | Book with `name`, `phone` and `who` set to `self`, `family` or `desk` |
+| GET | `/api/tickets/{id}` | Check a serial, position and estimated time |
+| PATCH | `/api/tickets/{id}` | Change the ticket status |
+| PATCH | `/api/sessions/{key}` | Set a delay of 0, 15, 30 or 60 minutes |
+| POST | `/api/reset` | Reset the fictional queue |
 
-Invalid input returns 400. Unknown resources return 404. Duplicate bookings, exhausted capacity and invalid transitions return 409.
+## Scope and AI assistance
+
+This prototype uses fictional data. The assistant URL is a separate entry point. It has no sign-in or access controls. A real clinic would need protected staff accounts and private patient data. The browser-only demo stores data locally. Running `node server.js` lets two tabs use one mock HTTP API.
+
+AI helped with the initial design, interface code, mock API, tests and documentation. The seven-day window is a design assumption. The effect on missed appointments has not been measured.
